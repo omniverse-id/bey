@@ -58,6 +58,12 @@
         #modalImage {
             transition: transform 0.3s ease-in-out;
         }
+
+        /* Styling untuk card outlet yang aktif (opsional, untuk visual feedback) */
+        .outlet-card.active {
+            border-color: #2c3e98; /* Warna border biru saat aktif */
+            box-shadow: 0 4px 12px rgba(44, 62, 152, 0.2);
+        }
     </style>
 </head>
 <body class="font-sans text-gray-800 bg-gray-50">
@@ -535,30 +541,57 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
                 <h2 class="text-3xl font-bold text-gray-900">Lokasi Outlet Kami</h2>
-                <p class="mt-4 text-gray-600">Kunjungi toko kami untuk konsultasi langsung.</p>
+                <p class="mt-4 text-gray-600">Kunjungi toko kami untuk konsultasi langsung di dua cabang terdekat Anda.</p>
             </div>
             
-            <div class="bg-white p-4 rounded-2xl shadow-lg overflow-hidden">
-                <!-- Google Maps Embed -->
-                <iframe 
-                    src="https://maps.google.com/maps?q=hey+blue+eyes+optic+bogor&t=&z=15&ie=UTF8&iwloc=&output=embed" 
-                    width="100%" 
-                    height="450" 
-                    style="border:0;" 
-                    allowfullscreen="" 
-                    loading="lazy" 
-                    referrerpolicy="no-referrer-when-downgrade"
-                    class="rounded-xl w-full h-[300px] md:h-[450px]">
-                </iframe>
+            <div class="bg-white p-6 rounded-2xl shadow-lg overflow-hidden grid md:grid-cols-2 gap-8">
                 
-                <div class="mt-6 flex flex-col md:flex-row justify-between items-center text-center md:text-left">
-                    <div class="mb-4 md:mb-0">
-                        <h3 class="text-xl font-bold text-beyBlue">B-EY (Hey Blue Eyes Optic)</h3>
-                        <p class="text-gray-600">Mall Pusat Grosir Bogor, Jl. Perintis Kemerdekaan Blok B5, Bogor Tengah.</p>
+                <!-- Kolom Peta -->
+                <div class="md:col-span-1">
+                    <h3 class="text-xl font-bold text-beyBlue mb-4 flex items-center"><i data-lucide="map-pin" class="w-6 h-6 mr-2 text-beyGold"></i> Peta Lokasi</h3>
+                    <!-- Google Maps Iframe DIBERI ID -->
+                    <iframe 
+                        id="mapIframe"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15852.176466986687!2d106.7423985!3d-6.5796987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69c594d41d3e1b%3A0x1fc3fcbb3a7b3f38!2sOptik%20Blue%20Eyes%20(%20BEY%20)%20405!5e0!3m2!1sen!2sid!4v1701648000000!5m2!1sen!2sid" 
+                        width="100%" 
+                        height="400" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        class="rounded-xl w-full h-[300px] md:h-full">
+                    </iframe>
+                </div>
+
+                <!-- Kolom Detail Toko -->
+                <div class="md:col-span-1 space-y-8">
+                    
+                    <!-- Outlet PGB -->
+                    <!-- Tambahkan onclick event untuk switch peta -->
+                    <div id="outletPGB" class="outlet-card p-5 border-2 border-beyBlue/10 rounded-xl bg-blue-50 cursor-pointer transition hover:border-beyBlue" 
+                         onclick="switchMap('pgbMapUrl', 'outletPGB')">
+                        <h4 class="text-lg font-bold text-beyBlue mb-2">Outlet PGB (Pusat Grosir Bogor)</h4>
+                        <p class="text-gray-700 mb-4 text-sm">Mall Pusat Grosir Bogor, Jl. Perintis Kemerdekaan Blok B5, RT.05/RW.03, Bogor Tengah, Bogor City, West Java 16125</p>
+                        <!-- Petunjuk arah tetap berfungsi sebagai link keluar -->
+                        <a href="https://www.google.com/maps/place/Optik+Blue+Eyes+(+BEY+)+405/@-6.5929087,106.6018007,20896m/data=!3m1!1e3!4m10!1m2!2m1!1soptik+blue+eyes+405+ciherang!3m6!1s0x2e69c594d41d3e1b:0x1fc3fcbb3a7b3f38!8m2!3d-6.5929088!4d106.7872914!15sChxvcHRpayBibHVlIGV5ZXMgNDA1IGNpaGVyYW5nWh4iHG9wdGlrIGJsdWUgZXllcyA0MDUgY2loZXJhbmeSAQhvcHRpY2lhbpoBJENoZERTVWhOTUc5blMwVkpRMEZuU1VOVU5WOUVUVGgzUlJBQuABAPoBBAgtEBQ!16s%2Fg%2F11gl0hpjs_?entry=ttu&g_ep=EgoyMDI1MTEzMC4wIKXMDSoASAFQAw%3D%3D" 
+                           target="_blank" class="inline-flex items-center text-beyBlue font-semibold hover:text-beyPurple transition mt-2">
+                            <i data-lucide="map" class="w-5 h-5 mr-2"></i> Buka Petunjuk Arah
+                        </a>
                     </div>
-                    <a href="https://www.google.com/maps/search/hey+blue+eyes+optic+bogor" target="_blank" class="inline-flex items-center text-beyBlue font-semibold hover:text-beyPurple transition">
-                        <i data-lucide="map" class="w-5 h-5 mr-2"></i> Buka di Google Maps
-                    </a>
+
+                    <!-- Outlet Ciherang -->
+                    <!-- Tambahkan onclick event untuk switch peta -->
+                    <div id="outletCiherang" class="outlet-card p-5 border-2 border-beyBlue/10 rounded-xl bg-blue-50 cursor-pointer transition hover:border-beyBlue"
+                         onclick="switchMap('ciherangMapUrl', 'outletCiherang')">
+                        <h4 class="text-lg font-bold text-beyBlue mb-2">Outlet Ciherang (Dramaga)</h4>
+                        <p class="text-gray-700 mb-4 text-sm">Jl. Raya Dramaga No.405, Ciherang, Kec. Dramaga, Kabupaten Bogor, Jawa Barat 16680</p>
+                        <!-- Petunjuk arah tetap berfungsi sebagai link keluar -->
+                        <a href="https://www.google.com/maps/place/Optik+BEY+(+Blue+Eyes+)/@-6.5796987,106.6018007,20896m/data=!3m1!1e3!4m10!1m2!2m1!1soptik+blue+eyes+405+ciherang!3m6!1s0x2e69c573bc453381:0x9f2986977e8e6bd1!8m2!3d-6.5796987!4d106.7459963!15sChxvcHRpayBibHVlIGV5ZXMgNDA1IGNpaGVyYW5nWh4iHG9wdGlrIGJsdWUgZXllcyA0MDUgY2loZXJhbmeSAQVzdG9yZeABAA!16s%2Fg%2F11rhnqs4cj?entry=ttu&g_ep=EgoyMDI1MTEzMC4wIKXMDSoASAFQAw%3D%3D" 
+                           target="_blank" class="inline-flex items-center text-beyBlue font-semibold hover:text-beyPurple transition mt-2">
+                            <i data-lucide="map" class="w-5 h-5 mr-2"></i> Buka Petunjuk Arah
+                        </a>
+                    </div>
+
                 </div>
             </div>
         </div>
@@ -634,7 +667,40 @@
 
     <!-- Initialize Icons & Mobile Menu -->
     <script>
-        lucide.createIcons();
+        // Data URL embed Google Maps untuk setiap lokasi
+        const MAP_URLS = {
+            pgbMapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.0901597510257!2d106.78469037446487!3d-6.5929088!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69c594d41d3e1b%3A0x1fc3fcbb3a7b3f38!2sOptik%20Blue%20Eyes%20(%20BEY%20)%20405!5e0!3m2!1sen!2sid!4v1701648000000!5m2!1sen!2sid",
+            ciherangMapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.486242398517!2d106.74479537446452!3d-6.5796987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69c573bc453381%3A0x9f2986977e8e6bd1!2sOptik%20BEY%20(%20Blue%20Eyes%20)!5e0!3m2!1sen!2sid!4v1701648000000!5m2!1sen!2sid"
+        };
+
+        // Fungsi untuk mengganti peta yang ditampilkan
+        function switchMap(mapId, activeCardId) {
+            const mapIframe = document.getElementById('mapIframe');
+            const newSrc = MAP_URLS[mapId];
+
+            if (mapIframe && newSrc) {
+                // Perbarui src iframe
+                mapIframe.src = newSrc;
+                
+                // Hapus class 'active' dari semua card
+                document.querySelectorAll('.outlet-card').forEach(card => {
+                    card.classList.remove('active');
+                });
+
+                // Tambahkan class 'active' ke card yang baru diklik
+                const activeCard = document.getElementById(activeCardId);
+                if (activeCard) {
+                    activeCard.classList.add('active');
+                }
+            }
+        }
+        
+        // Panggil switchMap untuk inisiasi PGB saat load
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            switchMap('pgbMapUrl', 'outletPGB'); // Set PGB sebagai default saat pertama kali load
+        });
+
 
         // Mobile Menu Toggle
         const btn = document.getElementById('mobile-menu-btn');

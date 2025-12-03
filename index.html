@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B-EY Optik Blue Eyes 405</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        beyBlue: '#2c3e98',   // Blue from logo approximation
+                        beyGold: '#d4af37',   // Gold from logo approximation
+                        beyPurple: '#4c1d95', // Deep purple accent
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .hero-gradient {
+            /* Fallback color if image fails loading */
+            background-color: #2c3e98; 
+            /* Linear gradient overlay + Image */
+            background-image: linear-gradient(rgba(44, 62, 152, 0.85), rgba(76, 29, 149, 0.8)), url('web-3.jpeg');
+            background-size: cover;
+            background-position: center;
+        }
+        /* Style untuk dropdown menu */
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        /* Utilitas untuk aspek rasio gambar */
+        .aspect-card {
+            aspect-ratio: 4/3;
+        }
+        
+        /* Transisi Modal */
+        #imageModal {
+            transition: opacity 0.3s ease-in-out;
+        }
+        #modalImage {
+            transition: transform 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Area -->
+                <div class="flex-shrink-0 flex items-center">
+                    <img class="h-14 w-auto object-contain" src="logo.jpeg" alt="B-EY Logo" onerror="this.src='https://placehold.co/150x60?text=B-EY+Logo'">
+                    <span class="ml-3 text-xl font-bold text-beyBlue hidden sm:block">Optik Blue Eyes 405</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-6 items-center">
+                    <a href="#beranda" class="text-gray-600 hover:text-beyBlue font-medium transition">Beranda</a>
+                    <a href="#tentang" class="text-gray-600 hover:text-beyBlue font-medium transition">Tentang</a>
+                    <a href="#layanan" class="text-gray-600 hover:text-beyBlue font-medium transition">Layanan</a>
+                    
+                    <!-- Shop Dropdown Menu -->
+                    <div class="relative dropdown">
+                        <a href="#shop" class="text-gray-600 hover:text-beyBlue font-medium transition flex items-center py-2">
+                            Shop <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                        </a>
+                        <div class="dropdown-menu absolute hidden bg-white shadow-lg rounded-lg mt-0 w-48 z-50 border border-gray-100">
+                            <a href="#lensa" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-t-lg">Lensa Kacamata</a>
+                            <a href="#kacamata" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-b-lg">Frame Kacamata</a>
+                        </div>
+                    </div>
+
+                    <a href="#blog" class="text-gray-600 hover:text-beyBlue font-medium transition">Edukasi</a>
+                    <a href="#galeri" class="text-gray-600 hover:text-beyBlue font-medium transition">Galeri</a>
+                    <a href="#kontak" class="bg-beyBlue text-white px-5 py-2 rounded-full hover:bg-beyPurple transition shadow-lg">Hubungi Kami</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-beyBlue focus:outline-none">
+                        <i data-lucide="menu" class="w-8 h-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t absolute w-full z-40">
+            <a href="#beranda" class="block px-4 py-3 text-gray-700 hover:bg-gray-100">Beranda</a>
+            <a href="#tentang" class="block px-4 py-3 text-gray-700 hover:bg-gray-100">Tentang</a>
+            <a href="#layanan" class="block px-4 py-3 text-gray-700 hover:bg-gray-100">Layanan</a>
+            <div class="px-4 py-2 text-gray-700 font-semibold border-t bg-gray-50">Shop</div>
+            <a href="#lensa" class="block px-8 py-2 text-gray-600 hover:bg-gray-100">Lensa Kacamata</a>
+            <a href="#kacamata" class="block px-8 py-2 text-gray-600 hover:bg-gray-100">Frame Kacamata</a>
+            <a href="#blog" class="block px-4 py-3 text-gray-700 hover:bg-gray-100 border-t">Edukasi & Tips</a>
+            <a href="#galeri" class="block px-4 py-3 text-gray-700 hover:bg-gray-100">Galeri</a>
+            <a href="#kontak" class="block px-4 py-3 text-beyBlue font-bold hover:bg-gray-100 border-t">Hubungi Kami</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative pt-24 pb-16 md:pt-32 md:pb-24 flex items-center min-h-[85vh] hero-gradient text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-center md:text-left animate-fade-in-up">
+                    <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-6 drop-shadow-lg">
+                        Melihat Dunia Lebih <span class="text-beyGold">Indah & Jelas</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-200 mb-8 max-w-lg mx-auto md:mx-0">
+                        Optik Blue Eyes 405 menyediakan solusi kesehatan mata terbaik dengan teknologi modern, lensa berkualitas, dan koleksi frame terkini.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <a href="#shop" class="bg-beyGold text-beyBlue font-bold px-8 py-3 rounded-full hover:bg-yellow-400 transition shadow-lg text-center transform hover:scale-105 duration-200">
+                            Lihat Produk
+                        </a>
+                        <a href="#kontak" class="border-2 border-white text-white font-medium px-8 py-3 rounded-full hover:bg-white hover:text-beyBlue transition text-center">
+                            Lokasi Kami
+                        </a>
+                    </div>
+                </div>
+                <!-- Hero Image Card -->
+                <div class="hidden md:block">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20 transform rotate-2 hover:rotate-0 transition duration-500">
+                        <img src="web-3.jpeg" alt="Interior Optik B-EY" class="w-full h-auto object-cover cursor-zoom-in" onclick="openModal(this.src)" onerror="this.src='https://placehold.co/600x400?text=Interior+Toko'">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6 pointer-events-none">
+                            <p class="text-white font-semibold flex items-center"><i data-lucide="map-pin" class="w-4 h-4 mr-2 text-beyGold"></i> PGB Bogor & Ciherang</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Summary -->
+    <section id="tentang" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-beyBlue font-bold text-sm uppercase tracking-wider mb-2">Mengapa Memilih Kami?</h2>
+                <h3 class="text-3xl font-bold text-gray-900">Kualitas & Kepercayaan</h3>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-6 bg-gray-50 rounded-xl hover:shadow-xl transition duration-300 border border-gray-100 text-center group">
+                    <div class="w-16 h-16 bg-beyBlue/10 text-beyBlue rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-beyBlue group-hover:text-white transition">
+                        <i data-lucide="eye" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Pemeriksaan Akurat</h4>
+                    <p class="text-gray-600">Didukung oleh Refraksionis Optisien berlisensi (RO) dan peralatan standar optik modern.</p>
+                </div>
+                <div class="p-6 bg-gray-50 rounded-xl hover:shadow-xl transition duration-300 border border-gray-100 text-center group">
+                    <div class="w-16 h-16 bg-beyBlue/10 text-beyBlue rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-beyBlue group-hover:text-white transition">
+                        <i data-lucide="glasses" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Produk Original</h4>
+                    <p class="text-gray-600">Menyediakan lensa Essilor, Hoya, Rodenstock dan frame branded original berkualitas tinggi.</p>
+                </div>
+                <div class="p-6 bg-gray-50 rounded-xl hover:shadow-xl transition duration-300 border border-gray-100 text-center group">
+                    <div class="w-16 h-16 bg-beyBlue/10 text-beyBlue rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-beyBlue group-hover:text-white transition">
+                        <i data-lucide="smile" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Pelayanan Ramah</h4>
+                    <p class="text-gray-600">Konsultasi gratis dan pelayanan purna jual (setel frame, ganti nosepad) yang memuaskan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="layanan" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">Layanan Profesional Kami</h2>
+                <p class="mt-4 text-gray-600">Melayani segala usia dari anak-anak hingga dewasa.</p>
+            </div>
+
+            <!-- Service Item 1: Adult/General Exam (web-1.jpeg) -->
+            <div class="flex flex-col md:flex-row items-center gap-10 mb-16 bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <div class="w-full md:w-1/2">
+                    <div class="relative rounded-xl overflow-hidden shadow-lg h-64 md:h-80 group cursor-zoom-in" onclick="openModal(this.querySelector('img').src)">
+                        <img src="web-1.jpeg" alt="Pemeriksaan Mata Dewasa" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <h3 class="text-2xl font-bold text-beyBlue mb-4">Pemeriksaan Mata Komprehensif</h3>
+                    <p class="text-gray-600 mb-6">
+                        Deteksi dini masalah penglihatan Anda dengan tes visus yang akurat. Kami membantu menentukan ukuran lensa yang paling tepat (Minus, Plus, Silinder) agar penglihatan Anda kembali tajam dan nyaman.
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-gray-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-beyGold mr-2"></i> Refraksi Mata Lengkap
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-beyGold mr-2"></i> Konsultasi Lensa Progresif/Bifokal
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-beyGold mr-2"></i> Screening Kesehatan Mata Dasar
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Service Item 2: Kids Exam (web-2.jpeg) -->
+            <div class="flex flex-col md:flex-row-reverse items-center gap-10 bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <div class="w-full md:w-1/2">
+                    <div class="relative rounded-xl overflow-hidden shadow-lg h-64 md:h-80 group cursor-zoom-in" onclick="openModal(this.querySelector('img').src)">
+                        <img src="web-2.jpeg" alt="Pemeriksaan Mata Anak" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <h3 class="text-2xl font-bold text-beyBlue mb-4">Kacamata & Pemeriksaan Anak</h3>
+                    <p class="text-gray-600 mb-6">
+                        Kami memahami kebutuhan khusus untuk buah hati Anda. Dengan pendekatan yang sabar, kami memastikan anak-anak merasa nyaman saat diperiksa. Kami menyediakan lensa Myopia Control untuk menahan laju minus pada anak.
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-gray-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-beyGold mr-2"></i> Frame Anak Lentur & Kuat
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-beyGold mr-2"></i> Lensa Anti-Radiasi Gadget (Blue Ray)
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-beyGold mr-2"></i> Edukasi Kesehatan Mata Anak
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SHOP SECTION: Lensa dan Kacamata -->
+    <section id="shop" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center text-beyBlue mb-16">Katalog Produk</h2>
+
+            <!-- Lensa Kacamata Section -->
+            <div id="lensa" class="mb-20">
+                <div class="flex items-center justify-between mb-8 border-b-2 border-beyGold pb-2">
+                     <h3 class="text-3xl font-bold text-gray-900">Lensa Premium</h3>
+                     <!-- Brand Logos Row -->
+                     <div class="hidden md:flex gap-4 items-center opacity-70">
+                         <img src="essilor.png" class="h-8 w-auto" alt="Essilor">
+                         <img src="hoya.png" class="h-6 w-auto" alt="Hoya">
+                         <img src="roden.png" class="h-6 w-auto" alt="Rodenstock">
+                     </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Essilor Crizal Sapphire -->
+                    <div class="bg-gray-50 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition duration-300">
+                        <div class="cursor-zoom-in" onclick="openModal(this.querySelector('img').src)">
+                            <img src="advertise/galery%20(27).jpeg" alt="Lensa Essilor Crizal Sapphire" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="p-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-xs font-bold px-2 py-1 bg-blue-100 text-blue-800 rounded">Best Seller</span>
+                            </div>
+                            <h4 class="font-bold text-gray-900 mb-1">Essilor Crizal Sapphire</h4>
+                            <p class="text-sm text-gray-600">Anti-pantulan terbaik, jernih dari segala sudut.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Hoya Blue Control -->
+                    <div class="bg-gray-50 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition duration-300">
+                         <div class="cursor-zoom-in" onclick="openModal(this.querySelector('img').src)">
+                            <img src="advertise/galery%20(26).jpeg" alt="Lensa Hoya Blue Control" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-bold text-gray-900 mb-1">Hoya Blue Control</h4>
+                            <p class="text-sm text-gray-600">Perlindungan maksimal dari sinar biru digital.</p>
+                        </div>
+                    </div>
+
+                    <!-- BluCromic -->
+                    <div class="bg-gray-50 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition duration-300">
+                         <div class="cursor-zoom-in" onclick="openModal(this.querySelector('img').src)">
+                            <img src="advertise/galery%20(24).jpeg" alt="Lensa BluCromic" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-bold text-gray-900 mb-1">Blu-Cromic One Drive</h4>
+                            <p class="text-sm text-gray-600">Berubah warna saat panas & anti sinar biru.</p>
+                        </div>
+                    </div>
+
+                    <!-- Domas Bluegard -->
+                    <div class="bg-gray-50 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition duration-300">
+                         <div class="cursor-zoom-in" onclick="openModal(this.querySelector('img').src)">
+                            <img src="blog/galery%20(29).jpeg" alt="Lensa Domas Bluegard" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-bold text-gray-900 mb-1">Domas Bluegard</h4>
+                            <p class="text-sm text-gray-600">Solusi ekonomis perlindungan mata era digital.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Frame Kacamata Section -->
+            <div id="kacamata">
+                <h3 class="text-3xl font-bold text-gray-900 mb-8 border-b-2 border-beyGold pb-2">Frame Koleksi Terbaru</h3>
+                <p class="text-gray-600 mb-8">
+                    Koleksi frame dari folder <code>product</code>. Temukan gaya yang sesuai dengan kepribadian Anda.
+                </p>
+
+                <!-- Frame Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    
+                    <!-- Item 1: Elite Design -->
+                    <div class="group bg-white rounded-xl overflow-hidden shadow hover:shadow-2xl transition border border-gray-100">
+                        <div class="overflow-hidden h-48 bg-gray-100 flex items-center justify-center cursor-zoom-in" onclick="openModal(this.querySelector('img').src)">
+                            <img src="product/galery%20(1).jpeg" alt="Elite Design" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="p-4">
+                            <p class="text-xs text-beyGold font-bold uppercase">Elite Design</p>
+                            <h4 class="font-semibold text-gray-800 text-sm md:text-base">Clear Square Frame</h4>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: Marc Jacobs -->
+                    <div class="group bg-white rounded-xl overflow-hidden shadow hover:shadow-2xl transition border border-gray-100">
+                        <div class="overflow-hidden h-48 bg-gray-100 flex items-center justify-center cursor-zoom-in" onclick="openModal(this.querySelector('img').src)">
+                            <img src="product/galery%20(2).jpeg" alt="Marc Jacobs" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="p-4">
+                            <p class="text-xs text-beyGold font-bold uppercase">Marc Jacobs</p>
+                            <h4 class="font-semibold text-gray-800 text-sm md:text-base">Cat Eye Elegant</h4>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: Ray-Ban -->
+                    <div class="group bg-white rounded-xl overflow-hidden shadow hover:shadow-2xl transition border border-gray-100">
+                        <div class="overflow-hidden h-48 bg-gray-100 flex items-center justify-center cursor-zoom-in" onclick="openModal(this.querySelector('img').src)">
+                            <img src="product/galery%20(4).jpeg" alt="Ray-Ban" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="p-4">
+                            <p class="text-xs text-beyBlue font-bold uppercase">Ray-Ban</p>
+                            <h4 class="font-semibold text-gray-800 text-sm md:text-base">Hexagonal Grey</h4>
+                        </div>
+                    </div>
+
+                    <!-- Item 4: Moscot -->
+                    <div class="group bg-white rounded-xl overflow-hidden shadow hover:shadow-2xl transition border border-gray-100">
+                        <div class="overflow-hidden h-48 bg-gray-100 flex items-center justify-center cursor-zoom-in" onclick="openModal(this.querySelector('img').src)">
+                            <img src="product/galery%20(8).jpeg" alt="Moscot" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="p-4">
+                            <p class="text-xs text-gray-500 font-bold uppercase">Moscot Originals</p>
+                            <h4 class="font-semibold text-gray-800 text-sm md:text-base">Lemtosh Grey Transparan</h4>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 5: Palmira -->
+                    <div class="group bg-white rounded-xl overflow-hidden shadow hover:shadow-2xl transition border border-gray-100">
+                        <div class="overflow-hidden h-48 bg-gray-100 flex items-center justify-center cursor-zoom-in" onclick="openModal(this.querySelector('img').src)">
+                            <img src="product/galery%20(14).jpeg" alt="Palmira" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="p-4">
+                            <p class="text-xs text-beyGold font-bold uppercase">Palmira</p>
+                            <h4 class="font-semibold text-gray-800 text-sm md:text-base">Half-Rim Titanium</h4>
+                        </div>
+                    </div>
+
+                    <!-- Item 6: Ray-Ban Black -->
+                    <div class="group bg-white rounded-xl overflow-hidden shadow hover:shadow-2xl transition border border-gray-100">
+                        <div class="overflow-hidden h-48 bg-gray-100 flex items-center justify-center cursor-zoom-in" onclick="openModal(this.querySelector('img').src)">
+                            <img src="product/galery%20(5).jpeg" alt="Ray-Ban" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="p-4">
+                            <p class="text-xs text-beyBlue font-bold uppercase">Ray-Ban</p>
+                            <h4 class="font-semibold text-gray-800 text-sm md:text-base">Aviator Double Bridge</h4>
+                        </div>
+                    </div>
+
+                    <!-- Item 7: Moscot Green -->
+                    <div class="group bg-white rounded-xl overflow-hidden shadow hover:shadow-2xl transition border border-gray-100">
+                        <div class="overflow-hidden h-48 bg-gray-100 flex items-center justify-center cursor-zoom-in" onclick="openModal(this.querySelector('img').src)">
+                            <img src="product/galery%20(11).jpeg" alt="Moscot" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="p-4">
+                            <p class="text-xs text-gray-500 font-bold uppercase">Moscot Originals</p>
+                            <h4 class="font-semibold text-gray-800 text-sm md:text-base">Olive Green</h4>
+                        </div>
+                    </div>
+
+                    <!-- Item 8: Palmira Wire -->
+                    <div class="group bg-white rounded-xl overflow-hidden shadow hover:shadow-2xl transition border border-gray-100">
+                        <div class="overflow-hidden h-48 bg-gray-100 flex items-center justify-center cursor-zoom-in" onclick="openModal(this.querySelector('img').src)">
+                            <img src="product/galery%20(13).jpeg" alt="Palmira" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="p-4">
+                            <p class="text-xs text-beyGold font-bold uppercase">Palmira</p>
+                            <h4 class="font-semibold text-gray-800 text-sm md:text-base">Classic Wire Frame</h4>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+            <div class="text-center mt-16">
+                <a href="#kontak" class="inline-flex items-center bg-beyGold text-beyBlue font-bold px-8 py-3 rounded-full hover:bg-yellow-400 transition shadow-lg text-center transform hover:scale-105 duration-200">
+                    <i data-lucide="message-circle" class="w-5 h-5 mr-2"></i> Tanya Ketersediaan via WA
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOG / EDUKASI SECTION (Folder Blog) -->
+    <section id="blog" class="py-16 bg-blue-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">Edukasi & Tips Mata Sehat</h2>
+                <p class="mt-4 text-gray-600">Informasi penting untuk menjaga kesehatan penglihatan Anda (dari folder <code>blog</code>).</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Blog 1: 8 Tips -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 group">
+                    <!-- Fixed height wrapper h-80 (320px) -->
+                    <div class="cursor-zoom-in overflow-hidden h-80 relative" onclick="openModal(this.querySelector('img').src)">
+                        <img src="blog/galery%20(30).jpeg" alt="8 Tips Mata Sehat" class="w-full h-full object-cover object-top transform group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-beyBlue mb-2">8 Tips Kesehatan Mata</h4>
+                        <p class="text-gray-600 text-sm">Panduan lengkap menjaga mata tetap sehat saat bekerja dan beraktivitas.</p>
+                    </div>
+                </div>
+
+                <!-- Blog 2: Bahaya Sinar Biru -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 group">
+                    <!-- Fixed height wrapper h-80 -->
+                    <div class="cursor-zoom-in overflow-hidden h-80 relative" onclick="openModal(this.querySelector('img').src)">
+                        <img src="blog/galery%20(22).jpeg" alt="Bahaya Sinar Biru" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-beyBlue mb-2">Waspada Sinar Biru</h4>
+                        <p class="text-gray-600 text-sm">Bagaimana sinar biru dari gadget merusak mata dan cara mencegahnya dengan lensa Bluegard.</p>
+                    </div>
+                </div>
+
+                <!-- Blog 3: Lensa Tahan Benturan -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 group">
+                     <!-- Fixed height wrapper h-80 -->
+                     <div class="cursor-zoom-in overflow-hidden h-80 relative" onclick="openModal(this.querySelector('img').src)">
+                        <img src="blog/galery%20(21).jpeg" alt="Lensa Hi-Tech" class="w-full h-full object-cover object-top transform group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-beyBlue mb-2">Lensa Hi-Tech Safety</h4>
+                        <p class="text-gray-600 text-sm">Pentingnya menggunakan lensa tahan benturan untuk aktivitas anak dan olahraga.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERI / ADVERTISE SECTION (Folder Advertise) -->
+    <section id="galeri" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Galeri & Promo Brand</h2>
+            
+            <!-- Masonry-like Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-fr">
+                <!-- Large item -->
+                <div class="col-span-2 row-span-2 group relative overflow-hidden rounded-xl cursor-zoom-in" onclick="openModal(this.querySelector('img').src)">
+                    <img src="advertise/galery%20(20).jpeg" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500" alt="Miu Miu Pink">
+                    <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">Miu Miu Collection</span>
+                    </div>
+                </div>
+
+                <!-- Standard items -->
+                <div class="group relative overflow-hidden rounded-xl cursor-zoom-in" onclick="openModal(this.querySelector('img').src)">
+                    <img src="advertise/galery%20(10).jpeg" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500" alt="Moscot Display">
+                </div>
+                <div class="group relative overflow-hidden rounded-xl cursor-zoom-in" onclick="openModal(this.querySelector('img').src)">
+                    <img src="advertise/galery%20(7).jpeg" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500" alt="Prada">
+                </div>
+                
+                <!-- Wide item -->
+                <div class="col-span-2 group relative overflow-hidden rounded-xl cursor-zoom-in" onclick="openModal(this.querySelector('img').src)">
+                    <img src="advertise/galery%20(17).jpeg" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500" alt="Fashion Eyewear">
+                </div>
+
+                <!-- Standard items -->
+                <div class="group relative overflow-hidden rounded-xl cursor-zoom-in" onclick="openModal(this.querySelector('img').src)">
+                    <img src="advertise/galery%20(18).jpeg" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500" alt="Model Miu Miu">
+                </div>
+                <div class="group relative overflow-hidden rounded-xl cursor-zoom-in" onclick="openModal(this.querySelector('img').src)">
+                    <img src="advertise/290985151_374769444642002_4171694807070671309_n.webp" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500" alt="Fashion Frame">
+                </div>
+                
+                <!-- Promo Shirt -->
+                <div class="col-span-2 md:col-span-1 group relative overflow-hidden rounded-xl cursor-zoom-in bg-gray-100" onclick="openModal(this.querySelector('img').src)">
+                     <img src="advertise/galery%20(23).jpeg" class="w-full h-full object-contain transform group-hover:scale-105 transition duration-500" alt="Merchandise">
+                     <div class="absolute bottom-2 left-2 bg-beyGold px-2 py-1 rounded text-xs font-bold text-beyBlue">Merch</div>
+                </div>
+                <div class="col-span-2 md:col-span-1 group relative overflow-hidden rounded-xl cursor-zoom-in" onclick="openModal(this.querySelector('img').src)">
+                    <img src="advertise/galery%20(16).jpeg" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500" alt="Palmira Grey">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / Promo -->
+    <section class="py-16 bg-beyBlue text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url('hoya.png')] bg-repeat space-x-4"></div>
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h2 class="text-3xl font-bold mb-6">Butuh Kacamata Baru?</h2>
+            <p class="text-xl mb-8 text-blue-100">Dapatkan pemeriksaan mata GRATIS untuk setiap pembelian frame dan lensa di B-EY Optik.</p>
+            <a href="https://wa.me/628119473718" target="_blank" class="inline-flex items-center bg-green-500 text-white font-bold px-8 py-4 rounded-full hover:bg-green-600 transition shadow-lg transform hover:scale-105 duration-200">
+                <i data-lucide="message-circle" class="w-6 h-6 mr-2"></i> Chat WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Location Maps Section -->
+    <section id="lokasi" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">Lokasi Outlet Kami</h2>
+                <p class="mt-4 text-gray-600">Kunjungi toko kami untuk konsultasi langsung.</p>
+            </div>
+            
+            <div class="bg-white p-4 rounded-2xl shadow-lg overflow-hidden">
+                <!-- Google Maps Embed -->
+                <iframe 
+                    src="https://maps.google.com/maps?q=hey+blue+eyes+optic+bogor&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                    width="100%" 
+                    height="450" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade"
+                    class="rounded-xl w-full h-[300px] md:h-[450px]">
+                </iframe>
+                
+                <div class="mt-6 flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+                    <div class="mb-4 md:mb-0">
+                        <h3 class="text-xl font-bold text-beyBlue">B-EY (Hey Blue Eyes Optic)</h3>
+                        <p class="text-gray-600">Mall Pusat Grosir Bogor, Jl. Perintis Kemerdekaan Blok B5, Bogor Tengah.</p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/hey+blue+eyes+optic+bogor" target="_blank" class="inline-flex items-center text-beyBlue font-semibold hover:text-beyPurple transition">
+                        <i data-lucide="map" class="w-5 h-5 mr-2"></i> Buka di Google Maps
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="kontak" class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-12 mb-12">
+                <!-- Info -->
+                <div>
+                    <div class="flex items-center mb-4">
+                        <img src="logo.jpeg" alt="B-EY" class="h-12 w-auto bg-white rounded p-1">
+                        <span class="ml-3 text-xl font-bold text-white">Optik Blue Eyes 405</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Melayani dengan hati untuk penglihatan yang lebih berarti. Kunjungi kami untuk solusi mata terbaik.</p>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-beyGold">Hubungi Kami</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-beyGold mr-3 mt-1"></i>
+                            <span class="text-gray-300">Bogor, Jawa Barat, Indonesia</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="phone" class="w-5 h-5 text-beyGold mr-3"></i>
+                            <span class="text-gray-300">+62 811-9473-718</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="mail" class="w-5 h-5 text-beyGold mr-3"></i>
+                            <span class="text-gray-300">info@beyoptik.com</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Hours -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-beyGold">Jam Operasional</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex justify-between">
+                            <span>Senin - Jumat</span>
+                            <span>09:00 - 21:00</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Sabtu</span>
+                            <span>09:00 - 22:00</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Minggu</span>
+                            <span>10:00 - 20:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; 2025 B-EY Optik Blue Eyes 405. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Image Modal / Lightbox (Added) -->
+    <div id="imageModal" class="fixed inset-0 z-[100] hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 opacity-0">
+        <button onclick="closeModal()" class="absolute top-4 right-4 text-white hover:text-beyGold transition transform hover:rotate-90 z-50">
+            <i data-lucide="x" class="w-10 h-10"></i>
+        </button>
+        <div class="relative w-full h-full flex items-center justify-center" onclick="closeModal()">
+            <img id="modalImage" src="" alt="Preview" class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl transform scale-95" onclick="event.stopPropagation()">
+        </div>
+    </div>
+
+    <!-- Initialize Icons & Mobile Menu -->
+    <script>
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                menu.classList.add('hidden'); // Close mobile menu on click
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Modal Functions (Added)
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+
+        function openModal(src) {
+            modal.classList.remove('hidden');
+            // Timeout agar transisi CSS berjalan
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalImg.classList.remove('scale-95');
+                modalImg.classList.add('scale-100');
+            }, 10);
+            modalImg.src = src;
+            document.body.style.overflow = 'hidden'; // Stop scrolling background
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modalImg.classList.remove('scale-100');
+            modalImg.classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modalImg.src = '';
+            }, 300); // Sesuaikan dengan durasi transisi
+            document.body.style.overflow = 'auto'; // Enable scrolling again
+        }
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
